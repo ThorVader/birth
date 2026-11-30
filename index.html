@@ -1,0 +1,325 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+const viewingKey = 'wwe-birthday-watched-v1';
+function checkViewing() {
+  try {
+    if (localStorage.getItem(viewingKey) === 'yes') location.replace('./watched.html');
+  } catch {}
+}
+checkViewing();
+window.addEventListener('pageshow', checkViewing);
+window.addEventListener('storage', event => {
+  if (event.key === viewingKey) checkViewing();
+});
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100b10">
+<meta name="robots" content="noindex">
+<title>WWE Birthday Main Event</title>
+<meta name="description" content="A WWE-inspired birthday entrance, championship reveal, and cake finale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root {color-scheme:dark;--ink:#fff7f1;--muted:#edcfd0;--rose:#ffbca6;--gold:#ffdb9f;--serif:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:#100b10;color:var(--ink);font:16px/1.55 "DM Sans",sans-serif;display:flex;flex-direction:column}
+.sky,.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.sky{z-index:-1;background:radial-gradient(ellipse at 80% 46%,#58232d 0%,transparent 49%),radial-gradient(ellipse at 7% 96%,#432029 0%,transparent 46%),linear-gradient(150deg,#110b11,#24141d 68%,#140c12)}
+.confetti{z-index:5}
+header,footer{width:min(1320px,100%);margin:auto;padding:1.35rem clamp(1.25rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{margin-top:0;border-bottom:1px solid #fbc8ee29}
+.brand,.eyebrow{font-size:.875rem;letter-spacing:.19em;text-transform:uppercase;font-weight:700}
+.brand span{color:var(--gold);margin-right:.4em}
+footer{margin-bottom:0;color:var(--muted);border-top:1px solid #fbc8ee29;font-size:.875rem}
+main{width:min(1320px,100%);margin:auto;padding:clamp(2.2rem,6vw,6rem) clamp(1.25rem,5vw,4rem)}
+.scene{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1.4rem,5vw,5.25rem)}
+[hidden]{display:none!important}
+.scene.enter{animation:appear .65s both}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}}
+.eyebrow{color:var(--gold)}
+h1,h2{font:800 clamp(3.4rem,8.2vw,7.8rem)/.85 var(--serif);letter-spacing:-.018em;text-transform:uppercase;margin:.25em 0}
+h2{font-size:clamp(3.2rem,6.7vw,6.5rem)}
+em{font-weight:800;color:var(--rose)}
+p{margin:.9em 0;color:var(--muted);max-width:37ch}
+.action,.quiet{font:700 .95rem "DM Sans",sans-serif;cursor:pointer;border-radius:99px;padding:.85rem 1.3rem}
+.action{color:#24122d;background:var(--rose);border:1px solid var(--rose);box-shadow:0 6px 32px #ff9fca35;margin-top:.7rem}
+.quiet{color:var(--ink);background:#231532;border:1px solid #fbc8ee4a}
+button:hover{filter:brightness(1.13)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+:focus:not(:focus-visible){outline:none}
+
+.arena,.ring-stage{position:relative;isolation:isolate;min-height:clamp(285px,39vw,495px);display:grid;place-items:center;overflow:hidden;border:1px solid #ffbd8057;background:radial-gradient(ellipse at 50% 65%,#572129,#1e1019 55%,#130d15 80%);border-radius:6px}
+.arena::before,.arena::after{content:"";position:absolute;top:-12%;width:45%;height:115%;background:linear-gradient(#ffdba7ab,#ec547964 44%,transparent 81%);clip-path:polygon(45% 0,54% 0,100% 100%,0 100%);filter:blur(9px);transform-origin:50% 0;animation:sweep 5s ease-in-out infinite alternate;z-index:-1}
+.arena::before{left:-9%;transform:rotate(-24deg)}
+.arena::after{right:-9%;transform:rotate(24deg);animation-delay:-4s}
+@keyframes sweep{to{rotate:20deg;opacity:.65}}
+.marquee{position:absolute;inset:12% 10% auto;padding:.55rem;text-align:center;border-block:1px solid #ffc27c65;background:#170e15d9;color:var(--gold);font:800 clamp(1rem,3vw,1.7rem) var(--serif);letter-spacing:.25em;text-transform:uppercase}
+.belt{width:min(86%,430px);height:33%;min-height:105px;display:grid;place-items:center;position:relative;margin-top:9%;isolation:isolate}
+.belt::before{content:"";position:absolute;inset:25% 0;border-radius:18px;background:repeating-linear-gradient(90deg,#22131b 0 8%,#543b35 8% 10%,#22131b 10% 13%);border:2px solid #be805e;box-shadow:0 15px 40px #070408a3;z-index:-1}
+.buckle{display:grid;place-content:center;text-align:center;min-width:53%;height:100%;padding:1rem 1.4rem;border-radius:34% 34% 28% 28%;border:3px double #fff1b7;color:#4a2225;background:linear-gradient(130deg,#fff0ba,#d99850 30%,#fff0b0 54%,#be743f 75%,#f5c47a);box-shadow:inset 0 0 0 5px #7e4d2e9e,0 0 38px #ffb06c7a;font:800 clamp(1.15rem,3.5vw,2.45rem)/.92 var(--serif);text-transform:uppercase;letter-spacing:.04em}
+.buckle span{font-size:.61em;letter-spacing:.18em;margin-bottom:.35em}
+.ramp{position:absolute;bottom:0;width:88%;height:26%;background:repeating-linear-gradient(0deg,#a3394c70 0 2px,#32132140 2px 11px);clip-path:polygon(37% 0,63% 0,100% 100%,0 100%);z-index:-1}
+.ring-stage{display:flex;justify-content:center;align-items:center;gap:clamp(.55rem,3vw,2rem);padding:2rem 1rem}
+.ring-stage::before{content:"";position:absolute;inset:22% 7%;border-inline:6px solid #d79772;border-top:4px solid #d34657;border-bottom:4px solid #d34657;background:linear-gradient(transparent 48%,#d34657 48% 50%,transparent 50%),linear-gradient(0deg,#a070693f,transparent 48%);z-index:-1;box-shadow:0 9px 0 #402128}
+.bell{width:clamp(58px,12vw,93px);aspect-ratio:1;border-radius:50%;border:2px solid #db995d;background:#2d1722;color:var(--gold);font:800 clamp(1.4rem,5vw,2.5rem) var(--serif);cursor:pointer;box-shadow:0 0 25px #ff9f6450}
+.bell[aria-pressed=true]{background:var(--gold);color:#321826}
+#note{min-height:4.9em;color:var(--ink);margin-bottom:.2rem}
+.champion{display:inline-block;font:800 1rem var(--serif);letter-spacing:.16em;text-transform:uppercase;color:#69332a;border-block:1px solid;padding:.3rem 0;margin-bottom:1.2rem}
+.letter{background:linear-gradient(135deg,#fff3e2,#f7cddd);color:#3e253f;padding:clamp(1.5rem,5vw,3.2rem);border-radius:4px 4px 35px 4px;box-shadow:0 20px 60px #0d071a91;transform:rotate(-2deg)}
+.letter p{color:inherit;max-width:none}
+.letter strong{font:800 italic 2.35rem/1 var(--serif)}
+.cake{position:relative;display:grid;justify-items:center;align-content:center;width:min(100%,400px);aspect-ratio:1;margin:auto;filter:drop-shadow(0 0 24px #f8a8ce55)}
+.candle{background:repeating-linear-gradient(-40deg,#ffdcab 0 8px,#f49abf 8px 16px);width:15px;height:64px;border-radius:5px 5px 0 0;position:relative}
+.flame{position:absolute;left:50%;bottom:calc(100% + 5px);width:23px;height:35px;border-radius:65% 35% 55% 45%;background:radial-gradient(ellipse at 50% 72%,#fff9dc 17%,#ffd491 57%,#f882a9 90%);box-shadow:0 0 32px #ffd689;animation:flicker 1s infinite alternate}
+@keyframes flicker{from{transform:translateX(-50%) rotate(-7deg)}to{transform:translateX(-50%) rotate(8deg) scale(.92,1.05)}}
+.layer{border-radius:16px;background:linear-gradient(#fff0d9 0 21%,#f5a9cb 24% 52%,#e78db8 56% 75%,#c969a2 78%);height:63px;width:54%}
+.layer.wide{width:72%;height:clamp(85px,11vw,112px);display:grid;place-items:center}
+.cake-plaque{display:block;width:clamp(68px,10vw,96px);aspect-ratio:1.08;object-fit:cover;object-position:center;border:2px solid #ffe1ad;border-radius:10px;box-shadow:0 4px 12px #4c152889}
+.plate{height:12px;border-radius:50%;width:82%;background:#d4addb}
+@media(max-width:720px){.scene{grid-template-columns:1fr}header,footer{padding-block:1rem}main{padding-block:2.5rem}.cake{width:min(78%,280px)}.letter{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+.brand .wwe{display:inline-block;color:#fff;background:#b70c32;transform:skew(-8deg);padding:.05em .45em;letter-spacing:.05em;font:800 1.22rem var(--serif)}
+.scene:first-child h1{font-size:clamp(3.25rem,7.8vw,7.1rem)}
+.marquee{background:#a30d32;color:#fff;box-shadow:0 0 28px #ff2b5b6e}
+.rumble-clock{font:800 clamp(7rem,20vw,15rem)/1 var(--serif);color:#fff;position:absolute;inset:23% 0 0;display:grid;place-items:center;text-shadow:0 0 33px #ff3865}
+.counting .belt{visibility:hidden}
+.bell:disabled{opacity:.48;cursor:default;filter:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas class="sky" aria-hidden="true"></canvas>
+<canvas class="confetti" aria-hidden="true"></canvas>
+<header><div class="brand"><span class="wwe">WWE</span> Birthday Main Event</div><button id="sound" class="quiet" aria-pressed="true">Sound on</button></header>
+<main>
+<section class="scene">
+<div><div class="eyebrow">Royal Rumble entrance</div><h1 tabindex="-1">WWE Birthday<br><em>Main Event</em></h1><p id="greeting">Happy birthday, Team mate. You’re up next at the Royal Rumble. The birthday belt is on the line.</p><button class="action" id="entrance">Start the Royal Rumble countdown</button><p id="entranceStatus" class="sr-only" role="status"></p></div>
+<div class="arena" aria-hidden="true"><div class="marquee">Royal Rumble</div><div class="rumble-clock" hidden>5</div><div class="belt"><div class="buckle"><span>World</span> Birthday<br>Champion</div></div><div class="ramp"></div></div>
+</section>
+<section class="scene" hidden>
+<div><div class="eyebrow">The championship match</div><h2 tabindex="-1">Go for the <em>three-count.</em></h2><p>Tap the mat for the referee’s three-count. Every count reveals a birthday wish.</p><p id="note" role="status">The referee is ready.</p><button id="read" class="action" data-next="2" hidden>Claim your championship</button></div>
+<div class="ring-stage" aria-label="Birthday ring"><button class="bell" aria-label="Count one" aria-pressed="false">1</button><button class="bell" aria-label="Count two" aria-pressed="false" disabled>2</button><button class="bell" aria-label="Count three" aria-pressed="false" disabled>3</button></div>
+</section>
+<section class="scene" hidden>
+<div><div class="eyebrow">The championship ceremony</div><h2 tabindex="-1">And the new <em>champion!</em></h2><p>A word from ringside before we bring out the cake.</p><button class="action" data-next="3">Cue the birthday cake</button></div>
+<article class="letter"><span class="champion">✦ World Birthday Champion ✦</span><br><strong id="salutation">Happy birthday, Team mate.</strong><p>it's all a grumpy man has to say</p></article>
+</section>
+<section class="scene" hidden>
+<div><div class="eyebrow">The WrestleMania finale</div><h2 id="cakeTitle" tabindex="-1">Make a <em>wish.</em></h2><p id="cakeCopy" role="status">Close your eyes for a second. Think of something just for you.</p><button id="blow" class="action">Blow out the candle</button><button id="replay" class="quiet" hidden>Start again</button></div>
+<div class="cake" role="img" aria-label="Birthday cake with a WWE logo plaque and a candle"><div class="candle"><span class="flame"></span></div><div class="layer"></div><div class="layer wide"><img class="cake-plaque" src="wwe-cake.jpg" alt="" width="96" height="89"></div><div class="plate"></div></div>
+</section>
+</main>
+<footer><span>An official WWE fan birthday card</span><span id="chapter">The entrance</span></footer>
+<script>
+const scenes = [...document.querySelectorAll('.scene')];
+const bells = [...document.querySelectorAll('.bell')];
+const note = document.querySelector('#note');
+const read = document.querySelector('#read');
+const chapter = document.querySelector('#chapter');
+const wishes = [
+  'May the birthday group chat deliver at least one genuinely funny meme.',
+  'May your favourite wrestler get the win when it actually matters.',
+  'May the year ahead give you a few good surprises of your own.'
+];
+let count = 0;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const recipient = new URLSearchParams(location.search).get('to')?.trim().slice(0,60);
+if (recipient) {
+  document.querySelector('#greeting').textContent = 'Happy birthday, ' + recipient + '. You’re up next at the Royal Rumble. The birthday belt is on the line.';
+  document.querySelector('#salutation').textContent = 'Happy birthday, ' + recipient + '.';
+}
+
+function show(index) {
+  scenes.forEach((scene, number) => {
+    scene.hidden = number !== index;
+    scene.classList.toggle('enter', number === index);
+  });
+  chapter.textContent = ['Royal Rumble','The three-count','The title ceremony','WrestleMania finale'][index];
+  scenes[index].querySelector('h1,h2').focus({preventScroll:true});
+  window.scrollTo(0,0);
+  chime(index === 1 ? [-12,-12,-5,0] : [0,4,7]);
+  if (index === 1 || index === 2) celebrate();
+}
+document.querySelectorAll('[data-next]').forEach(button => {
+  button.addEventListener('click', () => show(Number(button.dataset.next)));
+});
+
+bells.forEach((bell, index) => bell.addEventListener('click', () => {
+  if (index !== count) return;
+  note.textContent = wishes[index];
+  bell.setAttribute('aria-pressed', 'true');
+  count += 1;
+  read.hidden = count < bells.length;
+  const nextControl = bells[count] ?? read;
+  nextControl.disabled = false;
+  nextControl.focus({preventScroll:true});
+}));
+
+const entrance = document.querySelector('#entrance');
+const clock = document.querySelector('.rumble-clock');
+const entranceStatus = document.querySelector('#entranceStatus');
+const arena = document.querySelector('.arena');
+let countdown;
+function finishEntrance() {
+  clearInterval(countdown);
+  countdown = undefined;
+  clock.hidden = true;
+  arena.classList.remove('counting');
+  entrance.textContent = 'Start the Royal Rumble countdown';
+  entranceStatus.textContent = '';
+  show(1);
+}
+entrance.addEventListener('click', () => {
+  if (countdown !== undefined) {
+    finishEntrance();
+    return;
+  }
+  let seconds = 5;
+  clock.textContent = seconds;
+  clock.hidden = false;
+  arena.classList.add('counting');
+  entrance.textContent = 'Skip countdown';
+  entranceStatus.textContent = 'Royal Rumble entrance countdown started.';
+  chime([-12]);
+  countdown = setInterval(() => {
+    seconds -= 1;
+    if (seconds === 0) {
+      finishEntrance();
+      return;
+    }
+    clock.textContent = seconds;
+    chime([-12]);
+  }, 1000);
+});
+
+const sound = document.querySelector('#sound');
+let audio;
+let soundOn = true;
+sound.addEventListener('click', async () => {
+  if (sound.disabled) return;
+  soundOn = !soundOn;
+  if (soundOn) {
+    try {
+      audio ??= new AudioContext();
+      sound.disabled = true;
+      await audio.resume();
+    } catch {
+      soundOn = false;
+    } finally {
+      sound.disabled = false;
+    }
+  }
+  sound.textContent = soundOn ? 'Sound on' : 'Sound off';
+  sound.setAttribute('aria-pressed', String(soundOn));
+  chime([0,4,7,12]);
+});
+async function chime(notes) {
+  if (!soundOn) return;
+  try {
+    audio ??= new AudioContext();
+    if (audio.state !== 'running') await audio.resume();
+  } catch {
+    return;
+  }
+  if (!soundOn || audio.state !== 'running') return;
+  notes.forEach((note, index) => {
+    const start = audio.currentTime + index * .12;
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.frequency.value = 523.25 * 2 ** (note / 12);
+    gain.gain.setValueAtTime(.0001,start);
+    gain.gain.exponentialRampToValueAtTime(.08,start + .025);
+    gain.gain.exponentialRampToValueAtTime(.0001,start + .75);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start + .76);
+  });
+}
+
+const blow = document.querySelector('#blow');
+const replay = document.querySelector('#replay');
+const flame = document.querySelector('.flame');
+const cakeTitle = document.querySelector('#cakeTitle');
+const cakeCopy = document.querySelector('#cakeCopy');
+blow.addEventListener('click', () => {
+  try { localStorage.setItem(viewingKey, 'yes'); } catch {}
+  flame.hidden = blow.hidden = true;
+
+  cakeTitle.textContent = 'Happy birthday!';
+  cakeCopy.textContent = 'That’s your WrestleMania moment, Team mate. Enjoy your birthday!';
+  cakeTitle.focus();
+  chime([0,4,7,12,16]);
+  celebrate();
+});
+replay.addEventListener('click', () => {
+  count = 0;
+  bells.forEach((bell, index) => {
+    bell.setAttribute('aria-pressed','false');
+    bell.disabled = index !== 0;
+  });
+  note.textContent = 'The arena is waiting.';
+  read.hidden = replay.hidden = true;
+  flame.hidden = blow.hidden = false;
+  cakeTitle.innerHTML = 'Make a <em>wish.</em>';
+  cakeCopy.textContent = 'Close your eyes for a second. Think of something just for you.';
+  cancelAnimationFrame(confettiFrame);
+  confettiContext.clearRect(0,0,innerWidth,innerHeight);
+  show(0);
+});
+
+const sky = document.querySelector('.sky');
+const paper = document.querySelector('.confetti');
+const confettiContext = paper.getContext('2d');
+let confettiFrame;
+const field = Array.from({length:215}, () => [Math.random(),Math.random(),Math.random()]);
+function drawSky() {
+  const scale = Math.min(devicePixelRatio,2);
+  for (const canvas of [sky,paper]) {
+    canvas.width = innerWidth * scale;
+    canvas.height = innerHeight * scale;
+    canvas.getContext('2d').setTransform(scale,0,0,scale,0,0);
+  }
+  const context = sky.getContext('2d');
+  for (const [x,y,size] of field) {
+    context.fillStyle = 'rgba(255,223,240,' + (.16 + size * .65) + ')';
+    context.beginPath();
+    context.arc(x * innerWidth,y * innerHeight,.35 + size * 1.2,0,Math.PI * 2);
+    context.fill();
+  }
+}
+function celebrate() {
+  if (reduced.matches) return;
+  cancelAnimationFrame(confettiFrame);
+  const colors = ['#ed5666','#ffd291','#ff986d','#fff3ef'];
+  const pieces = Array.from({length:140},(_,index) => ({
+    x:innerWidth * .5,y:innerHeight * .55,
+    dx:(Math.random() - .5) * 1000,dy:-180 - Math.random() * 530,
+    tilt:Math.random() * 12,color:colors[index % colors.length]
+  }));
+  const start = performance.now();
+  function paint(now) {
+    const time = (now - start) / 1000;
+    confettiContext.clearRect(0,0,innerWidth,innerHeight);
+    if (time > 2.8) return;
+    confettiContext.globalAlpha = Math.min(1,2.8 - time);
+    pieces.forEach(piece => {
+      confettiContext.save();
+      confettiContext.translate(piece.x + piece.dx * time,piece.y + piece.dy * time + 355 * time ** 2);
+      confettiContext.rotate(piece.tilt + time * 4);
+      confettiContext.fillStyle = piece.color;
+      confettiContext.fillRect(-3,-5,6,10);
+      confettiContext.restore();
+    });
+    confettiFrame = requestAnimationFrame(paint);
+  }
+  confettiFrame = requestAnimationFrame(paint);
+}
+window.addEventListener('resize',drawSky);
+drawSky();
+</script>
+</body>
+</html>
